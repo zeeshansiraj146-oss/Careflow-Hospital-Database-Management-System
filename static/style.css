@@ -1,0 +1,41 @@
+:root{--ink:#14232b;--paper:#f6f8f9;--teal:#0e7c7b;--coral:#c8453f;--line:#dce4e8;--mute:#5d6e77}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;background:var(--paper);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif}
+aside{width:210px;background:var(--ink);color:#d8e3e8;padding:24px 16px;position:sticky;top:0;height:100vh;flex-shrink:0}
+.brand{display:block;font:600 22px/1.15 Newsreader,Georgia,serif;color:#fff;text-decoration:none;margin:0 8px 28px}
+nav a{display:block;padding:8px 10px;border-radius:6px;color:inherit;text-decoration:none}
+nav a:hover{background:#21353e}nav a.on{background:var(--teal);color:#fff}
+main{flex:1;padding:32px 40px;min-width:0;max-width:1100px}
+h1{font:600 32px/1.2 Newsreader,Georgia,serif;margin:0 0 20px}
+h2{font:600 20px Newsreader,Georgia,serif;margin:36px 0 12px}
+.stats{display:flex;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.stats div{flex:1 1 160px;padding:16px 20px 16px 0}
+.stats b{display:block;font:600 34px/1.1 Newsreader,Georgia,serif}.stats span{color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.room{padding:12px;border-radius:6px;border:1.5px solid var(--teal);background:#fff}
+.room b{display:block;font-size:20px}.room span{color:var(--mute);font-size:13px}.room em{display:block;margin-top:6px;font-style:normal;color:var(--teal);font-weight:500}
+.room.occupied{background:#fbeceb;border-color:var(--coral)}.room.occupied em{color:var(--coral)}
+.head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.head h1{margin:0;margin-right:auto}
+.wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:13px}tr:last-child td{border-bottom:0}.empty{color:var(--mute);padding:24px 14px}
+.act{display:flex;gap:14px;justify-content:flex-end}.act form{margin:0}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:9px 16px;font:500 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:#0a6665}
+.link{background:none;border:0;padding:0;font:inherit;color:var(--teal);cursor:pointer;text-decoration:none;margin-left:12px}
+.act a{color:var(--teal);text-decoration:none}.act .link{margin:0}.danger{color:var(--coral)}
+input,select{font:inherit;padding:9px 12px;border:1px solid #b9c7ce;border-radius:6px;background:#fff;width:100%}.head input{width:240px}
+input:focus,select:focus,.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.form{display:grid;gap:16px;max-width:460px}.form label{display:grid;gap:4px;font-weight:500}
+.flash{padding:10px 14px;border-radius:6px;background:#e3f2ef;border-left:4px solid var(--teal);margin:0 0 20px}.flash.error{background:#fbeceb;border-color:var(--coral)}
+@media(max-width:760px){body{flex-direction:column}aside{width:100%;height:auto;position:static;padding:14px}.brand{margin-bottom:10px}nav{display:flex;overflow-x:auto;gap:4px}nav a{white-space:nowrap}main{padding:20px 16px}}
+.conn{display:block;text-decoration:none;margin:28px 10px 0;font-size:12px;color:#8fa4ae;line-height:1.4}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.bar{display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bar i{display:block;height:12px;background:var(--teal);border-radius:3px;min-width:2px}.bar b{text-align:right}
+.conn a{color:#fff}
+body.login{align-items:center;justify-content:center;background:var(--ink)}
+.card{background:#fff;padding:32px;border-radius:10px;width:340px;max-width:92vw}
+.invoice{max-width:520px;background:#fff;border:1px solid var(--line);padding:28px;border-radius:8px}.invoice table{margin:12px 0;width:100%}
+@media print{aside,.noprint{display:none!important}main{padding:0}.invoice{border:0}}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Database error{% endblock %}
+{% block body %}
+<h1>Cannot reach the database</h1>
+<p class="flash error">{{ hint }}</p>
+<p>MySQL said: <code>{{ e.errno }}: {{ e.msg }}</code></p>
+<p>Run <code>python check_connection.py</code> to find which setting works, then update the DB line in app.py.</p>
+{% endblock %}

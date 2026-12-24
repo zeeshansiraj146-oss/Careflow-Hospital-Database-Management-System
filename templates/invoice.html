@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ b.bill_id }}{% endblock %}
+{% block body %}
+<div class="invoice">
+  <h1>Invoice #{{ b.bill_id }}</h1>
+  <p><b>Patient:</b> {{ b.name }} (ID {{ b.patient_id }})<br>{{ b.phone }}<br>{{ b.address }}</p>
+  <table><tr><th>Description</th><th>Amount (PKR)</th></tr>
+  <tr><td>Hospital services</td><td>{{ b.amount|money }}</td></tr>
+  <tr><th>Total</th><th>{{ b.amount|money }}</th></tr></table>
+  <p><b>Status:</b> {{ b.status }}</p>
+  <button class="btn noprint" onclick="window.print()">Print invoice</button>
+</div>
+{% endblock %}

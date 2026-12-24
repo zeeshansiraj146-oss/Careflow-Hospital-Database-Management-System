@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Database status{% endblock %}
+{% block body %}
+<h1>Database status</h1>
+<p>This is the MySQL server the website is saving to right now.</p>
+<div class="wrap"><table>{% for k, v in info.items() %}<tr><th>{{ k|label }}</th><td>{{ v }}</td></tr>{% endfor %}</table></div>
+<h2>Latest patients in this database</h2>
+<div class="wrap"><table>{% for p in last %}<tr><td>{{ p.patient_id }}</td><td>{{ p.name }}</td></tr>{% endfor %}</table></div>
+<h2>Compare with Workbench</h2>
+<p>Run this in Workbench. Hostname, port and version must match the table above, and the latest patients must be the same.</p>
+<p><code>SELECT @@hostname, @@port, @@version, DATABASE();</code></p>
+<p><code>SELECT * FROM hospital_db.Patient ORDER BY patient_id DESC;</code></p>
+{% endblock %}

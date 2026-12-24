@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Admit patient{% endblock %}
+{% block body %}
+<h1>Admit patient</h1>
+<form method="post" class="form">
+  <label>Patient <select name="patient_id" required>{% for p in patients %}<option value="{{ p.patient_id }}">{{ p.name }}</option>{% endfor %}</select></label>
+  <label>Available room <select name="room_id" required>
+    {% for r in rooms %}<option value="{{ r.room_id }}">{{ r.room_id }} - {{ r.room_type }}</option>{% else %}<option value="">No rooms available</option>{% endfor %}
+  </select></label>
+  <div><button class="btn">Admit</button> <a class="link" href="{{ url_for('lst', key='admissions') }}">Cancel</a></div>
+</form>
+{% endblock %}

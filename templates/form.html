@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if editing else 'Add' }} {{ t.one }}{% endblock %}
+{% block body %}
+<h1>{{ 'Edit' if editing else 'Add' }} {{ t.one }}</h1>
+<form method="post" class="form">
+  {% for c in t.cols %}
+  <label>{{ c|label }}
+    {% if c in t.fk %}
+      <select name="{{ c }}" required><option value="">Choose...</option>
+        {% for o in opts[c] %}<option value="{{ o.id }}" {{ 'selected' if row[c]|string == o.id|string }}>{{ o.label }}</option>{% endfor %}
+      </select>
+    {% elif c in t.choices %}
+      <select name="{{ c }}" required><option value="">Choose...</option>
+        {% for o in t.choices[c] %}<option {{ 'selected' if row[c] == o }}>{{ o }}</option>{% endfor %}
+      </select>
+    {% else %}
+      <input name="{{ c }}" value="{{ row[c] }}" type="{{ 'date' if 'date' in c else 'number' if c in ('age', 'amount') else 'text' }}" {{ 'required' if c != 'discharge_date' }}>
+    {% endif %}
+  </label>
+  {% endfor %}
+  <div><button class="btn">{{ 'Save changes' if editing else 'Add ' ~ t.one }}</button>
+    <a class="link" href="{{ url_for('lst', key=key) }}">Cancel</a></div>
+</form>
+{% endblock %}

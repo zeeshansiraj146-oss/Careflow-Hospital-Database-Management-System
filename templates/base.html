@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Hospital{% endblock %} | Hospital Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<aside>
+  <a class="brand" href="{{ url_for('home') }}">Hospital<br>Management</a>
+  <nav>
+    <a href="{{ url_for('home') }}" class="{{ 'on' if request.endpoint == 'home' }}">Overview</a>
+    {% for k, v in T.items() %}
+    <a href="{{ url_for('lst', key=k) }}" class="{{ 'on' if request.view_args and request.view_args.get('key') == k }}">{{ v.title }}</a>
+    {% endfor %}
+  </nav>
+  {% if user %}<p class="conn">Signed in: <b>{{ user }}</b> ({{ role }})<br><a href="{{ url_for('logout') }}">Log out</a></p>{% endif %}
+  <a class="conn" href="{{ url_for('status') }}">Database status<br>{{ dbinfo }}</a>
+</aside>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+  <p class="flash {{ cat }}">{{ msg }}</p>
+  {% endfor %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>

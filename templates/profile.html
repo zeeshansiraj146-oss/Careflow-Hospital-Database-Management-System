@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block body %}
+<h1>{{ p.name }}</h1>
+<p>ID {{ p.patient_id }} &middot; Age {{ p.age }} &middot; {{ p.gender }} &middot; {{ p.phone }} &middot; {{ p.address }}</p>
+<h2>Appointments</h2>
+<div class="wrap"><table><tr><th>Date</th><th>Doctor</th><th>Specialization</th></tr>
+{% for a in appts %}<tr><td>{{ a.appt_date }}</td><td>{{ a.doctor }}</td><td>{{ a.specialization }}</td></tr>
+{% else %}<tr><td class="empty" colspan="3">No appointments.</td></tr>{% endfor %}</table></div>
+<h2>Admissions</h2>
+<div class="wrap"><table><tr><th>Room</th><th>Type</th><th>Admitted</th><th>Discharged</th></tr>
+{% for a in adm %}<tr><td>{{ a.room_id }}</td><td>{{ a.room_type }}</td><td>{{ a.admit_date }}</td><td>{{ a.discharge_date or 'Still admitted' }}</td></tr>
+{% else %}<tr><td class="empty" colspan="4">No admissions.</td></tr>{% endfor %}</table></div>
+<h2>Bills</h2>
+<div class="wrap"><table><tr><th>Bill</th><th>Amount (PKR)</th><th>Status</th><th></th></tr>
+{% for b in bills %}<tr><td>{{ b.bill_id }}</td><td>{{ b.amount|money }}</td><td>{{ b.status }}</td><td><a class="link" href="{{ url_for('invoice', id=b.bill_id) }}">Invoice</a></td></tr>
+{% else %}<tr><td class="empty" colspan="4">No bills.</td></tr>{% endfor %}</table></div>
+{% endblock %}

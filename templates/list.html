@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ t.title }}{% endblock %}
+{% block body %}
+<div class="head">
+  <h1>{{ t.title }}</h1>
+  <form method="get"><input name="s" value="{{ s }}" placeholder="Search {{ t.title|lower }}"></form>
+  <a class="btn ghost" href="{{ url_for('export', key=key) }}">Export CSV</a>
+  {% if key == 'admissions' %}<a class="btn" href="{{ url_for('admit') }}">Admit patient</a>
+  {% else %}<a class="btn" href="{{ url_for('form', key=key) }}">Add {{ t.one }}</a>{% endif %}
+</div>
+<div class="wrap"><table>
+  {% if rows %}
+  <tr>{% for c in rows[0].keys() %}<th>{{ c|label }}</th>{% endfor %}<th></th></tr>
+  {% for r in rows %}
+  <tr>
+    {% for v in r.values() %}<td>{{ '' if v is none else v }}</td>{% endfor %}
+    <td class="act">
+      {% if key == 'patients' %}<a href="{{ url_for('profile', id=r[t.pk]) }}">Profile</a>{% endif %}
+      {% if key == 'bills' %}<a href="{{ url_for('invoice', id=r[t.pk]) }}">Invoice</a>
+        {% if r.status != 'Paid' %}<form method="post" action="{{ url_for('pay_bill', id=r[t.pk]) }}"><button class="link">Mark paid</button></form>{% endif %}
+      {% endif %}
+      {% if key == 'admissions' and r.discharge_date is none %}<form method="post" action="{{ url_for('discharge', id=r[t.pk]) }}"><button class="link">Discharge</button></form>{% endif %}
+      <a href="{{ url_for('form', key=key, id=r[t.pk]) }}">Edit</a>
+      {% if role == 'admin' %}<form method="post" action="{{ url_for('delete', key=key, id=r[t.pk]) }}" onsubmit="return confirm('Delete this {{ t.one }}?')"><button class="link danger">Delete</button></form>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  {% else %}<tr><td class="empty">{{ 'No matches for that search.' if s else 'No ' ~ t.title|lower ~ ' yet. Add the first one.' }}</td></tr>{% endif %}
+</table></div>
+{% endblock %}
